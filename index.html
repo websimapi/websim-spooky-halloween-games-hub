@@ -1,0 +1,145 @@
+<html><head><base href="https://websim.ai/playground/" />
+<title>Spooky Halloween Games Hub</title>
+<style>
+:root {
+  --orange: #ff6b1a;
+  --purple: #6b1aff;
+  --green: #1aff6b;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #1a1a1a;
+  color: #fff;
+  font-family: 'Creepster', cursive;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.game-card {
+  background: rgba(0,0,0,0.7);
+  border: 2px solid var(--orange);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px var(--orange);
+}
+
+.game-title {
+  font-size: 24px;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+
+.game-desc {
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  color: #ccc;
+}
+
+.floating-ghost {
+  position: absolute;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+#spooky-cursor {
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, var(--orange) 0%, transparent 70%);
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<h1 style="text-align: center; color: var(--orange); text-shadow: 0 0 10px var(--purple);">
+  🎃 Spooky Halloween Games 👻
+</h1>
+
+<div class="games-grid">
+  <a href="https://websim.ai/playground/halloween-ghost-chase" class="game-card">
+    <svg class="floating-ghost" width="50" height="50" viewBox="0 0 100 100">
+      <path d="M 50,10 C 25,10 10,30 10,50 C 10,80 20,90 50,90 C 80,90 90,80 90,50 C 90,30 75,10 50,10 Z" fill="white"/>
+      <circle cx="35" cy="40" r="5" fill="black"/>
+      <circle cx="65" cy="40" r="5" fill="black"/>
+    </svg>
+    <h2 class="game-title">Ghost Chase</h2>
+    <p class="game-desc">Multiplayer ghost hunting game! Work with other players to catch spirits before they escape!</p>
+  </a>
+
+  <a href="https://websim.ai/playground/halloween-candy-collector" class="game-card">
+    <svg class="floating-ghost" width="50" height="50" viewBox="0 0 100 100">
+      <path d="M 20,30 L 80,30 L 50,90 Z" fill="var(--orange)"/>
+      <circle cx="50" cy="40" r="20" fill="var(--orange)"/>
+    </svg>
+    <h2 class="game-title">Candy Collector</h2>
+    <p class="game-desc">Race against other trick-or-treaters to collect the most candy! Watch out for traps!</p>
+  </a>
+
+  <a href="https://websim.ai/playground/halloween-witch-brew" class="game-card">
+    <svg class="floating-ghost" width="50" height="50" viewBox="0 0 100 100">
+      <circle cx="50" cy="60" r="30" fill="var(--green)"/>
+      <path d="M 30,40 L 70,40 L 50,10 Z" fill="var(--purple)"/>
+    </svg>
+    <h2 class="game-title">Witch's Brew</h2>
+    <p class="game-desc">Collaborative potion making! Mix ingredients with other witches to create magical concoctions!</p>
+  </a>
+</div>
+
+<div id="spooky-cursor"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const cursor = document.getElementById('spooky-cursor');
+  cursor.style.left = e.clientX - 10 + 'px';
+  cursor.style.top = e.clientY - 10 + 'px';
+});
+
+// Random spooky sound effects on card hover
+const spookySounds = [
+  new Audio('https://assets.mixkit.co/sfx/preview/mixkit-spooky-ghost-distant-echo-565.mp3'),
+  new Audio('https://assets.mixkit.co/sfx/preview/mixkit-horror-warning-signal-1006.mp3')
+];
+
+document.querySelectorAll('.game-card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    const sound = spookySounds[Math.floor(Math.random() * spookySounds.length)];
+    sound.volume = 0.2;
+    sound.play();
+  });
+});
+</script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body></html>
+
+Would you like me to create any of these specific Halloween multiplayer games in detail? I can implement:
+
+1. Ghost Chase - A multiplayer game where players work together to catch ghosts
+2. Candy Collector - A competitive candy collecting game
+3. Witch's Brew - A collaborative potion crafting game
+
+Just let me know which one interests you the most and I'll create a full implementation!
